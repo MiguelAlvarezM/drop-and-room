@@ -2,12 +2,26 @@
 
 import { useEffect, useState } from 'react';
 
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+}
+
 const CONTENT = {
   es: {
     diffTag: 'NUESTRA DIFERENCIA',
     diffTitle: 'Pensado para viajeros reales en CDMX',
     diffSubtitle:
       'Sin trámites largos ni letras chiquitas: guarda tu equipaje o solicita traslado en minutos.',
+    appCta: '📲 Descargar / Instalar App',
+    appModalTitle: 'App Drop & Room en tu celular',
+    appModalDesc:
+      'Si aún no tienes un archivo de tienda listo, puedes instalar esta versión web como app en tu pantalla de inicio en segundos:',
+    appInstallBtn: 'Instalar ahora en este dispositivo',
+    appAndroidTip: 'Android / Chrome: toca el menú ⋮ y elige "Instalar app" o "Agregar a pantalla de inicio".',
+    appIosTip: 'iPhone / Safari: toca Compartir (□↑) y luego "Agregar a inicio".',
+    appComingSoonNote: 'Próximamente disponible en tiendas móviles.',
+    closeBtn: 'Cerrar',
     diffs: [
       {
         icon: '📍',
@@ -72,6 +86,15 @@ const CONTENT = {
     diffTitle: 'Built for real travelers in CDMX',
     diffSubtitle:
       'No long sign-ups or fine print: store your luggage or request a transfer in minutes.',
+    appCta: '📲 Download / Install App',
+    appModalTitle: 'Drop & Room App on your phone',
+    appModalDesc:
+      'While a store build is rolling out, you can install this web app straight to your home screen in seconds:',
+    appInstallBtn: 'Install now on this device',
+    appAndroidTip: 'Android / Chrome: tap the ⋮ menu and select "Install app" or "Add to Home screen".',
+    appIosTip: 'iPhone / Safari: tap Share (□↑) and then "Add to Home Screen".',
+    appComingSoonNote: 'Native mobile store release coming soon.',
+    closeBtn: 'Close',
     diffs: [
       {
         icon: '📍',
@@ -147,14 +170,50 @@ function detectIsEnglish(): boolean {
 export default function WhyAndFaq() {
   const [isEn, setIsEn] = useState(false);
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [showAppModal, setShowAppModal] = useState(false);
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+
+  const directAppUrl = (process.env.NEXT_PUBLIC_APP_DOWNLOAD_URL || '').trim();
 
   useEffect(() => {
     const check = () => setIsEn(detectIsEnglish());
     check();
     const observer = new MutationObserver(check);
     observer.observe(document.body, { childList: true, subtree: true, characterData: true });
-    return () => observer.disconnect();
+
+    const onBeforeInstall = (e: Event) => {
+      e.preventDefault();
+      setDeferredPrompt(e as BeforeInstallPromptEvent);
+    };
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+    };
   }, []);
+
+  const handleAppClick = async () => {
+    if (directAppUrl) {
+      window.open(directAppUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    if (deferredPrompt) {
+      await deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      setDeferredPrompt(null);
+      return;
+    }
+    setShowAppModal(true);
+  };
+
+  const handleModalInstall = async () => {
+    if (!deferredPrompt) return;
+    await deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    setDeferredPrompt(null);
+    setShowAppModal(false);
+  };
 
   const t = isEn ? CONTENT.en : CONTENT.es;
 
@@ -168,6 +227,15 @@ export default function WhyAndFaq() {
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-white">{t.diffTitle}</h2>
           <p className="text-slate-400 max-w-2xl mx-auto">{t.diffSubtitle}</p>
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={handleAppClick}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-sm transition-colors cursor-pointer"
+            >
+              {t.appCta}
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -222,6 +290,42 @@ export default function WhyAndFaq() {
           })}
         </div>
       </div>
+
+      {/* Modal de descarga / instalación de app */}
+      {showAppModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4">
+          <div className="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-700 p-6 space-y-4 text-left">
+            <h3 className="text-xl font-bold text-white">{t.appModalTitle}</h3>
+            <p className="text-sm text-slate-300 leading-relaxed">{t.appModalDesc}</p>
+
+            {deferredPrompt && (
+              <button
+                type="button"
+                onClick={handleModalInstall}
+                className="w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-sm transition-colors cursor-pointer"
+              >
+                {t.appInstallBtn}
+              </button>
+            )}
+
+            <div className="space-y-2 text-xs text-slate-300 bg-slate-950/70 p-4 rounded-xl border border-slate-800">
+              <p>{t.appAndroidTip}</p>
+              <p>{t.appIosTip}</p>
+              <p className="text-amber-400/90 pt-1">{t.appComingSoonNote}</p>
+            </div>
+
+            <div className="flex justify-end pt-1">
+              <button
+                type="button"
+                onClick={() => setShowAppModal(false)}
+                className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium transition-colors cursor-pointer"
+              >
+                {t.closeBtn}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
