@@ -166,6 +166,34 @@ const CONTENT = {
   },
 };
 
+
+const REVIEWS_CONTENT = {
+  es: {
+    tag: 'RESEÑAS Y OPINIONES',
+    title: 'Lo que dirán nuestros viajeros en Google',
+    subtitle: 'Espacio reservado para opiniones reales verificadas en Google Maps.',
+    ratingNote: 'Próximamente calificación verificada en Google',
+    cta: '⭐ Dejar o ver reseña en Google',
+    slots: [
+      { label: 'Reseña #1 de Google', hint: 'Aquí aparecerá el nombre, calificación y comentario real de un cliente.' },
+      { label: 'Reseña #2 de Google', hint: 'Espacio listo para destacar atención, rapidez del QR y seguridad.' },
+      { label: 'Reseña #3 de Google', hint: 'Espacio listo para experiencias en Centro, TAPO o Taxqueña.' },
+    ],
+  },
+  en: {
+    tag: 'REVIEWS & FEEDBACK',
+    title: 'What our travelers say on Google',
+    subtitle: 'Reserved space for real verified reviews from Google Maps.',
+    ratingNote: 'Verified Google rating coming soon',
+    cta: '⭐ Leave or view a Google review',
+    slots: [
+      { label: 'Google Review #1', hint: 'Real customer name, star rating, and comment will appear here.' },
+      { label: 'Google Review #2', hint: 'Ready to highlight fast QR check-in and luggage safety.' },
+      { label: 'Google Review #3', hint: 'Ready for traveler stories from Centro, TAPO, or Taxqueña.' },
+    ],
+  },
+};
+
 function detectIsEnglish(): boolean {
   if (typeof document === 'undefined') return false;
   const text = (document.body?.innerText || '').toLowerCase();
@@ -353,6 +381,54 @@ export default function WhyAndFaq() {
             );
           })}
         </div>
+      </div>
+
+      
+      {/* 5. Reseñas y comentarios (espacios listos para Google) */}
+      <div className="space-y-6">
+        <div className="text-center space-y-2">
+          <span className="inline-block px-3 py-1 text-xs font-semibold tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/20 rounded-full">
+            {(isEn ? REVIEWS_CONTENT.en : REVIEWS_CONTENT.es).tag}
+          </span>
+          <h2 className="text-2xl md:text-3xl font-bold text-white">
+            {(isEn ? REVIEWS_CONTENT.en : REVIEWS_CONTENT.es).title}
+          </h2>
+          <p className="text-slate-400 text-sm max-w-xl mx-auto">
+            {(isEn ? REVIEWS_CONTENT.en : REVIEWS_CONTENT.es).subtitle}
+          </p>
+          <p className="text-xs text-amber-300/80">
+            ★★★★★ · {(isEn ? REVIEWS_CONTENT.en : REVIEWS_CONTENT.es).ratingNote}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {(isEn ? REVIEWS_CONTENT.en : REVIEWS_CONTENT.es).slots.map((slot, i) => (
+            <div
+              key={i}
+              className="p-5 rounded-2xl bg-slate-900/50 border border-dashed border-slate-700 flex flex-col justify-between space-y-3"
+            >
+              <div className="space-y-2">
+                <div className="text-amber-400/50 text-sm tracking-widest">★★★★★</div>
+                <p className="text-sm font-semibold text-slate-200">{slot.label}</p>
+                <p className="text-xs text-slate-400 leading-relaxed">{slot.hint}</p>
+              </div>
+              <span className="text-[11px] text-slate-500">Google Maps · Verificado</span>
+            </div>
+          ))}
+        </div>
+
+        {process.env.NEXT_PUBLIC_GOOGLE_REVIEWS_URL && (
+          <div className="text-center pt-1">
+            <a
+              href={process.env.NEXT_PUBLIC_GOOGLE_REVIEWS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium border border-slate-700 transition-colors"
+            >
+              {(isEn ? REVIEWS_CONTENT.en : REVIEWS_CONTENT.es).cta}
+            </a>
+          </div>
+        )}
       </div>
 
       {/* Modal de descarga / instalación de app */}
