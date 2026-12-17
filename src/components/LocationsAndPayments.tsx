@@ -14,6 +14,9 @@ import {
   Clock,
   MessageCircle,
   Lock,
+  Users,
+  User,
+  Backpack,
   Briefcase,
   Ticket,
   Compass,
@@ -44,14 +47,14 @@ export default function LocationsAndPayments() {
     <section className="relative max-w-4xl mx-auto px-4 py-12 space-y-12 text-white">
       {/* Íconos decorativos de fondo (estilo flyer / marca de agua) */}
       <div className="pointer-events-none select-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-        <Luggage className="absolute top-24 left-[6%] w-28 h-28 text-amber-400 opacity-[0.10] -rotate-12" />
-        <MapPin className="absolute top-40 right-[8%] w-24 h-24 text-white opacity-[0.08] rotate-12" />
-        <QrCode className="absolute top-[38%] left-[12%] w-32 h-32 text-white opacity-[0.08] rotate-6" />
-        <Plane className="absolute top-[45%] right-[14%] w-28 h-28 text-amber-400 opacity-[0.10] -rotate-45" />
-        <Briefcase className="absolute bottom-[28%] left-[5%] w-24 h-24 text-white opacity-[0.08] rotate-12" />
-        <Lock className="absolute bottom-[22%] right-[7%] w-28 h-28 text-emerald-400 opacity-[0.10] -rotate-12" />
-        <Compass className="absolute bottom-16 left-[35%] w-36 h-36 text-amber-400 opacity-[0.08] rotate-12" />
-        <Ticket className="absolute top-[18%] left-[42%] w-20 h-20 text-white opacity-[0.08] -rotate-12" />
+        <Luggage className="absolute top-16 left-[4%] w-44 h-44 text-amber-400 opacity-[0.045] -rotate-12" />
+        <Users className="absolute top-28 right-[5%] w-48 h-48 text-white opacity-[0.04] rotate-6" />
+        <Backpack className="absolute top-[36%] left-[8%] w-40 h-40 text-emerald-400 opacity-[0.04] rotate-12" />
+        <Plane className="absolute top-[42%] right-[10%] w-44 h-44 text-amber-400 opacity-[0.04] -rotate-45" />
+        <User className="absolute bottom-[24%] left-[4%] w-48 h-48 text-white opacity-[0.035] -rotate-6" />
+        <Briefcase className="absolute bottom-[18%] right-[6%] w-44 h-44 text-amber-400 opacity-[0.045] rotate-12" />
+        <MapPin className="absolute bottom-8 left-[38%] w-52 h-52 text-white opacity-[0.035] -rotate-12" />
+        <QrCode className="absolute top-[16%] left-[40%] w-36 h-36 text-white opacity-[0.035] rotate-6" />
       </div>
 
       {/* Barra de íconos estilo publicidad */}
