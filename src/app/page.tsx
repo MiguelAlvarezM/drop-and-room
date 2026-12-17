@@ -1,5 +1,5 @@
 'use client';
-
+import LocationsAndPayments from '@/components/LocationsAndPayments';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
@@ -325,6 +325,6 @@ export default function HomePage() {
           </div>
         </form>
       </div>
-    </main>
+          <LocationsAndPayments />n    </main>
   );
 }
