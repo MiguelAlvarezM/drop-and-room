@@ -1,4 +1,5 @@
 'use client';
+import WhyAndFaq from '@/components/WhyAndFaq';
 import LocationsAndPayments from '@/components/LocationsAndPayments';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
@@ -325,6 +326,7 @@ export default function HomePage() {
           </div>
         </form>
       </div>
-          <LocationsAndPayments />n    </main>
+          <LocationsAndPayments />
+      <WhyAndFaq />n    </main>
   );
 }
