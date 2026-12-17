@@ -20,7 +20,13 @@ export default function HomePage() {
   const [lang, setLang] = useState<'es' | 'en'>('es');
   const [loading, setLoading] = useState(false);
 
-  const [maletas, setMaletas] = useState(1);
+  const [tamanos, setTamanos] = useState({
+    mochila: 0,
+    cabina: 1,
+    mediana: 0,
+    grande: 0,
+  });
+  const maletas = tamanos.mochila + tamanos.cabina + tamanos.mediana + tamanos.grande;
   const [fecha, setFecha] = useState(() => new Date().toISOString().split('T')[0]);
   const [horaEntrega, setHoraEntrega] = useState('10:00');
   const [horaRecoleccion, setHoraRecoleccion] = useState('18:00');
@@ -55,7 +61,11 @@ export default function HomePage() {
 
   const costoOrigen = NODOS.find((n) => n.slug === origen)?.extra || 0;
   const costoDestino = NODOS.find((n) => n.slug === destino)?.extra || 0;
-  const subtotalBase = maletas * TARIFA_BASE_MALETA;
+  const subtotalBase =
+    tamanos.mochila * 60 +
+    tamanos.cabina * 90 +
+    tamanos.mediana * 110 +
+    tamanos.grande * 130;
   const subtotalTraslados = costoOrigen + costoDestino;
 
   const descuentoPremio = tienePremio && subtotalTraslados > 0 ? Math.min(subtotalTraslados, 90) : 0;
@@ -164,20 +174,60 @@ export default function HomePage() {
             {lang === 'es' ? 'Cotiza y Reserva en 30 seg' : 'Quote & Book in 30 sec'}
           </h2>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4">
             <div>
               <label className="block text-xs text-slate-400 mb-1">
                 {lang === 'es' ? 'Maletas / Bultos' : 'Bags / Suitcases'}
               </label>
-              <input
-                type="number"
-                min={1}
-                max={15}
-                value={maletas}
-                onChange={(e) => setMaletas(Number(e.target.value))}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white"
-                required
-              />
+              <div className="grid grid-cols-1 gap-2">
+                {[
+                  { key: 'mochila' as const, labelEs: 'Mochila (5–8 kg)', labelEn: 'Backpack (5–8 kg)', price: 60 },
+                  { key: 'cabina' as const, labelEs: 'Cabina (8–15 kg)', labelEn: 'Carry-on (8–15 kg)', price: 90 },
+                  { key: 'mediana' as const, labelEs: 'Mediana (16–25 kg)', labelEn: 'Medium (16–25 kg)', price: 110 },
+                  { key: 'grande' as const, labelEs: 'Grande (+25 kg)', labelEn: 'Large (+25 kg)', price: 130 },
+                ].map((item) => (
+                  <div
+                    key={item.key}
+                    className="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-950/70 border border-slate-700"
+                  >
+                    <div>
+                      <p className="text-xs font-medium text-white">
+                        {lang === 'es' ? item.labelEs : item.labelEn}
+                      </p>
+                      <p className="text-[11px] text-amber-400">${item.price} MXN</p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setTamanos((prev) => ({
+                            ...prev,
+                            [item.key]: Math.max(0, prev[item.key] - 1),
+                          }))
+                        }
+                        className="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm"
+                      >
+                        −
+                      </button>
+                      <span className="w-4 text-center text-sm font-semibold text-white">
+                        {tamanos[item.key]}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setTamanos((prev) => ({
+                            ...prev,
+                            [item.key]: prev[item.key] + 1,
+                          }))
+                        }
+                        className="w-7 h-7 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
             <div>
               <label className="block text-xs text-slate-400 mb-1">
