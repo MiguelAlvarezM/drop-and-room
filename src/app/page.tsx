@@ -1,113 +1,330 @@
-import Image from 'next/image'
+'use client';
 
-export default function Home() {
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import { supabase } from '@/lib/supabase';
+import { ShieldCheck, MapPin, Luggage, Sparkles, ArrowRight, Globe } from 'lucide-react';
+
+const TARIFA_BASE_MALETA = 90;
+
+const NODOS = [
+  { slug: 'centro', es: 'Local Centro Histórico (Gratis)', en: 'Downtown Vault (Free)', extra: 0 },
+  { slug: 'tapo', es: 'Central TAPO / San Lázaro (+$90)', en: 'TAPO Bus Terminal (+$90)', extra: 90 },
+  { slug: 'taxquena', es: 'Central del Sur / Taxqueña (+$90)', en: 'Taxqueña South Terminal (+$90)', extra: 90 },
+  { slug: 'hotel', es: 'Hotel / Airbnb Zona Centro-Reforma (+$120)', en: 'Hotel / Airbnb Downtown-Reforma (+$120)', extra: 120 },
+];
+
+export default function HomePage() {
+  const router = useRouter();
+  const [lang, setLang] = useState<'es' | 'en'>('es');
+  const [loading, setLoading] = useState(false);
+
+  const [maletas, setMaletas] = useState(1);
+  const [fecha, setFecha] = useState(() => new Date().toISOString().split('T')[0]);
+  const [horaEntrega, setHoraEntrega] = useState('10:00');
+  const [horaRecoleccion, setHoraRecoleccion] = useState('18:00');
+  const [origen, setOrigen] = useState('centro');
+  const [destino, setDestino] = useState('centro');
+  const [nombre, setNombre] = useState('');
+  const [whatsapp, setWhatsapp] = useState('');
+
+  const [tienePremio, setTienePremio] = useState(false);
+
+  useEffect(() => {
+    const cleanPhone = whatsapp.replace(/\D/g, '');
+    if (cleanPhone.length >= 10) {
+      const checkLoyalty = async () => {
+        const { data } = await supabase
+          .from('clientes')
+          .select('reservas_completadas, recompensa_disponible')
+          .eq('whatsapp', cleanPhone)
+          .single();
+
+        if (data) {
+          setTienePremio(data.recompensa_disponible);
+        } else {
+          setTienePremio(false);
+        }
+      };
+      checkLoyalty();
+    } else {
+      setTienePremio(false);
+    }
+  }, [whatsapp]);
+
+  const costoOrigen = NODOS.find((n) => n.slug === origen)?.extra || 0;
+  const costoDestino = NODOS.find((n) => n.slug === destino)?.extra || 0;
+  const subtotalBase = maletas * TARIFA_BASE_MALETA;
+  const subtotalTraslados = costoOrigen + costoDestino;
+
+  const descuentoPremio = tienePremio && subtotalTraslados > 0 ? Math.min(subtotalTraslados, 90) : 0;
+  const total = subtotalBase + subtotalTraslados - descuentoPremio;
+
+  const handleReservar = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    const cleanPhone = whatsapp.replace(/\D/g, '');
+    const codigoCorto = `DR-${Math.floor(1000 + Math.random() * 9000)}`;
+
+    try {
+      await supabase.from('clientes').upsert(
+        {
+          whatsapp: cleanPhone,
+          nombre: nombre,
+          recompensa_disponible: descuentoPremio > 0 ? false : tienePremio,
+        },
+        { onConflict: 'whatsapp' }
+      );
+
+      const { error } = await supabase.from('reservas').insert({
+        codigo_corto: codigoCorto,
+        cliente_nombre: nombre,
+        cliente_whatsapp: cleanPhone,
+        cantidad_maletas: maletas,
+        fecha_servicio: fecha,
+        hora_entrega: horaEntrega,
+        hora_recoleccion: horaRecoleccion,
+        nodo_origen_slug: origen,
+        nodo_destino_slug: destino,
+        total_mxn: total,
+        es_recompensa_aplicada: descuentoPremio > 0,
+      });
+
+      if (error) throw error;
+
+      router.push(`/ticket/${codigoCorto}`);
+    } catch (err) {
+      console.error(err);
+      alert('Error al generar la reserva. Revisa tu conexión.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
-    <main className="flex min-h-screen flex-col items-center justify-between p-24">
-      <div className="z-10 max-w-5xl w-full items-center justify-between font-mono text-sm lg:flex">
-        <p className="fixed left-0 top-0 flex w-full justify-center border-b border-gray-300 bg-gradient-to-b from-zinc-200 pb-6 pt-8 backdrop-blur-2xl dark:border-neutral-800 dark:bg-zinc-800/30 dark:from-inherit lg:static lg:w-auto  lg:rounded-xl lg:border lg:bg-gray-200 lg:p-4 lg:dark:bg-zinc-800/30">
-          Get started by editing&nbsp;
-          <code className="font-mono font-bold">src/app/page.tsx</code>
-        </p>
-        <div className="fixed bottom-0 left-0 flex h-48 w-full items-end justify-center bg-gradient-to-t from-white via-white dark:from-black dark:via-black lg:static lg:h-auto lg:w-auto lg:bg-none">
-          <a
-            className="pointer-events-none flex place-items-center gap-2 p-8 lg:pointer-events-auto lg:p-0"
-            href="https://vercel.com?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            By{' '}
-            <Image
-              src="/vercel.svg"
-              alt="Vercel Logo"
-              className="dark:invert"
-              width={100}
-              height={24}
-              priority
-            />
-          </a>
+    <main className="min-h-screen bg-slate-950 text-slate-100">
+      <header className="border-b border-slate-800 px-6 py-4 flex justify-between items-center max-w-5xl mx-auto">
+        <div className="flex items-center gap-2">
+          <Luggage className="text-amber-400 w-7 h-7" />
+          <span className="font-bold text-xl tracking-tight">
+            Drop <span className="text-amber-400">&</span> Roam
+          </span>
         </div>
-      </div>
-
-      <div className="relative flex place-items-center before:absolute before:h-[300px] before:w-[480px] before:-translate-x-1/2 before:rounded-full before:bg-gradient-radial before:from-white before:to-transparent before:blur-2xl before:content-[''] after:absolute after:-z-20 after:h-[180px] after:w-[240px] after:translate-x-1/3 after:bg-gradient-conic after:from-sky-200 after:via-blue-200 after:blur-2xl after:content-[''] before:dark:bg-gradient-to-br before:dark:from-transparent before:dark:to-blue-700 before:dark:opacity-10 after:dark:from-sky-900 after:dark:via-[#0141ff] after:dark:opacity-40 before:lg:h-[360px] z-[-1]">
-        <Image
-          className="relative dark:drop-shadow-[0_0_0.3rem_#ffffff70] dark:invert"
-          src="/next.svg"
-          alt="Next.js Logo"
-          width={180}
-          height={37}
-          priority
-        />
-      </div>
-
-      <div className="mb-32 grid text-center lg:max-w-5xl lg:w-full lg:mb-0 lg:grid-cols-4 lg:text-left">
-        <a
-          href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
+        <button
+          onClick={() => setLang(lang === 'es' ? 'en' : 'es')}
+          className="flex items-center gap-1.5 text-xs bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-full hover:border-amber-400 transition"
         >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Docs{' '}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50`}>
-            Find in-depth information about Next.js features and API.
-          </p>
-        </a>
+          <Globe className="w-3.5 h-3.5 text-amber-400" />
+          {lang === 'es' ? 'EN / English' : 'ES / Español'}
+        </button>
+      </header>
 
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Learn{' '}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50`}>
-            Learn about Next.js in an interactive course with&nbsp;quizzes!
-          </p>
-        </a>
+      <div className="max-w-5xl mx-auto px-6 py-10 grid md:grid-cols-2 gap-10 items-start">
+        <div className="space-y-6">
+          <div className="inline-flex items-center gap-2 bg-amber-400/10 text-amber-300 border border-amber-400/30 px-3 py-1 rounded-full text-xs font-medium">
+            <ShieldCheck className="w-4 h-4" />
+            {lang === 'es'
+              ? 'Resguardo con cincho foliado y garantía de $5,000 MXN'
+              : 'Numbered security seals & $5,000 MXN protection'}
+          </div>
 
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Templates{' '}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50`}>
-            Explore the Next.js 13 playground.
-          </p>
-        </a>
+          <h1 className="text-4xl md:text-5xl font-extrabold leading-tight">
+            {lang === 'es'
+              ? 'Suelta tus maletas. Recorre CDMX libre.'
+              : 'Drop your bags. Roam Mexico City freely.'}
+          </h1>
 
-        <a
-          href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Deploy{' '}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50`}>
-            Instantly deploy your Next.js site to a shareable URL with Vercel.
+          <p className="text-slate-400 text-lg">
+            {lang === 'es'
+              ? 'Bóveda en el Centro Histórico + recolección y entrega directa en Central TAPO y Taxqueña.'
+              : 'Secure Downtown vault + direct pickup & dropoff at TAPO and Taxqueña bus terminals.'}
           </p>
-        </a>
+
+          <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-3">
+            <div className="flex items-center gap-2 text-amber-400 font-semibold">
+              <Sparkles className="w-5 h-5" />
+              <span>
+                {lang === 'es' ? 'Club Viajero Frecuente' : 'Frequent Traveler Club'}
+              </span>
+            </div>
+            <p className="text-sm text-slate-300">
+              {lang === 'es'
+                ? 'Acumula 4 reservas con tu WhatsApp y en tu 5.ª visita obtén recolección o entrega en terminal SIN COSTO.'
+                : 'Complete 4 bookings with your WhatsApp and get FREE terminal pickup or dropoff on your 5th trip.'}
+            </p>
+          </div>
+        </div>
+
+        <form
+          onSubmit={handleReservar}
+          className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl space-y-5"
+        >
+          <h2 className="text-xl font-bold">
+            {lang === 'es' ? 'Cotiza y Reserva en 30 seg' : 'Quote & Book in 30 sec'}
+          </h2>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs text-slate-400 mb-1">
+                {lang === 'es' ? 'Maletas / Bultos' : 'Bags / Suitcases'}
+              </label>
+              <input
+                type="number"
+                min={1}
+                max={15}
+                value={maletas}
+                onChange={(e) => setMaletas(Number(e.target.value))}
+                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white"
+                required
+              />
+            </div>
+            <div>
+              <label className="block text-xs text-slate-400 mb-1">
+                {lang === 'es' ? 'Fecha' : 'Date'}
+              </label>
+              <input
+                type="date"
+                value={fecha}
+                onChange={(e) => setFecha(e.target.value)}
+                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white"
+                required
+              />
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            <div>
+              <label className="block text-xs text-slate-400 mb-1 flex items-center gap-1">
+                <MapPin className="w-3.5 h-3.5 text-amber-400" />
+                {lang === 'es' ? '¿Dónde recibimos tu equipaje?' : 'Drop-off Location'}
+              </label>
+              <select
+                value={origen}
+                onChange={(e) => setOrigen(e.target.value)}
+                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white"
+              >
+                {NODOS.map((n) => (
+                  <option key={n.slug} value={n.slug}>
+                    {lang === 'es' ? n.es : n.en}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs text-slate-400 mb-1 flex items-center gap-1">
+                <MapPin className="w-3.5 h-3.5 text-emerald-400" />
+                {lang === 'es' ? '¿Dónde te lo devolvemos?' : 'Pick-up Location'}
+              </label>
+              <select
+                value={destino}
+                onChange={(e) => setDestino(e.target.value)}
+                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white"
+              >
+                {NODOS.map((n) => (
+                  <option key={n.slug} value={n.slug}>
+                    {lang === 'es' ? n.es : n.en}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs text-slate-400 mb-1">
+                {lang === 'es' ? 'Hora de entrega' : 'Drop-off time'}
+              </label>
+              <input
+                type="time"
+                value={horaEntrega}
+                onChange={(e) => setHoraEntrega(e.target.value)}
+                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white"
+                required
+              />
+            </div>
+            <div>
+              <label className="block text-xs text-slate-400 mb-1">
+                {lang === 'es' ? 'Hora de devolución' : 'Pick-up time'}
+              </label>
+              <input
+                type="time"
+                value={horaRecoleccion}
+                onChange={(e) => setHoraRecoleccion(e.target.value)}
+                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white"
+                required
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs text-slate-400 mb-1">
+                {lang === 'es' ? 'Tu Nombre' : 'Your Name'}
+              </label>
+              <input
+                type="text"
+                placeholder="Ej. Carlos Ruiz"
+                value={nombre}
+                onChange={(e) => setNombre(e.target.value)}
+                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white"
+                required
+              />
+            </div>
+            <div>
+              <label className="block text-xs text-slate-400 mb-1">
+                WhatsApp (10 dígitos)
+              </label>
+              <input
+                type="tel"
+                placeholder="5512345678"
+                value={whatsapp}
+                onChange={(e) => setWhatsapp(e.target.value)}
+                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white"
+                required
+              />
+            </div>
+          </div>
+
+          {tienePremio && (
+            <div className="bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs p-3 rounded-lg flex items-center gap-2">
+              <Sparkles className="w-4 h-4 shrink-0" />
+              <span>
+                {lang === 'es'
+                  ? '¡5.ª Reserva desbloqueada! Tienes hasta $90 MXN gratis en traslado de terminal.'
+                  : '5th Booking unlocked! You get up to $90 MXN off terminal pickup/dropoff.'}
+              </span>
+            </div>
+          )}
+
+          <div className="border-t border-slate-800 pt-4 flex justify-between items-end">
+            <div>
+              <p className="text-xs text-slate-400">
+                {lang === 'es' ? 'Total estimado' : 'Estimated total'}
+              </p>
+              {descuentoPremio > 0 && (
+                <p className="text-xs text-emerald-400 line-through">
+                  ${subtotalBase + subtotalTraslados} MXN
+                </p>
+              )}
+              <p className="text-3xl font-extrabold text-amber-400">${total} MXN</p>
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-6 py-3 rounded-xl flex items-center gap-2 transition disabled:opacity-50"
+            >
+              {loading
+                ? '...'
+                : lang === 'es'
+                ? 'Generar Pase QR'
+                : 'Get QR Pass'}
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </form>
       </div>
     </main>
-  )
+  );
 }
