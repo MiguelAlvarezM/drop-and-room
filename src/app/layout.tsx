@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Drop & Roam CDMX | Luggage Storage & Terminal Transfers',
+  title: 'Drop & Room CDMX | Luggage Storage & Terminal Transfers',
   description: 'Suelta tus maletas y recorre CDMX libre. Bóveda en Centro Histórico + recolección en TAPO y Taxqueña.',
   manifest: '/manifest.json',
   themeColor: '#020617',

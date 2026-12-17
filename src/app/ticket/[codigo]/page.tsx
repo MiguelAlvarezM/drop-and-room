@@ -108,7 +108,7 @@ export default function TicketPage() {
   const estatusInfo = ESTATUS_LABELS[reserva.estatus] || ESTATUS_LABELS.programado;
   const waNumber = process.env.NEXT_PUBLIC_WHATSAPP_OPS || '5215621588316';
   const waMessage = encodeURIComponent(
-    `Hola Drop & Roam! 🧳 Confirmo mi reserva:\n` +
+    `Hola Drop & Room! 🧳 Confirmo mi reserva:\n` +
     `• Código: ${reserva.codigo_corto}\n` +
     `• Nombre: ${reserva.cliente_nombre}\n` +
     `• Maletas: ${reserva.cantidad_maletas}\n` +
@@ -132,7 +132,7 @@ export default function TicketPage() {
             <div className="flex items-center gap-2">
               <Luggage className="w-6 h-6 text-amber-400" />
               <span className="font-bold text-lg">
-                Drop <span className="text-amber-400">&</span> Roam
+                Drop <span className="text-amber-400">&</span> Room
               </span>
             </div>
             <span className={`text-xs px-3 py-1 rounded-full border font-medium ${estatusInfo.color}`}>

@@ -107,7 +107,7 @@ export default function HomePage() {
         <div className="flex items-center gap-2">
           <Luggage className="text-amber-400 w-7 h-7" />
           <span className="font-bold text-xl tracking-tight">
-            Drop <span className="text-amber-400">&</span> Roam
+            Drop <span className="text-amber-400">&</span> Room
           </span>
         </div>
         <button
@@ -131,7 +131,7 @@ export default function HomePage() {
           <h1 className="text-4xl md:text-5xl font-extrabold leading-tight">
             {lang === 'es'
               ? 'Suelta tus maletas. Recorre CDMX libre.'
-              : 'Drop your bags. Roam Mexico City freely.'}
+              : 'Drop your bags. Room Mexico City freely.'}
           </h1>
 
           <p className="text-slate-400 text-lg">

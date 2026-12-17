@@ -187,7 +187,7 @@ export default function AdminPage() {
           className="bg-slate-900 border border-slate-800 rounded-2xl p-6 w-full max-w-xs space-y-4 text-center"
         >
           <Lock className="w-8 h-8 text-amber-400 mx-auto" />
-          <h1 className="font-bold text-lg">Drop & Roam — Operación</h1>
+          <h1 className="font-bold text-lg">Drop & Room — Operación</h1>
           <input
             type="password"
             placeholder="PIN de acceso"
@@ -220,7 +220,7 @@ export default function AdminPage() {
         <div className="flex flex-wrap justify-between items-center gap-4 border-b border-slate-800 pb-4">
           <div className="flex items-center gap-2">
             <Shield className="w-6 h-6 text-amber-400" />
-            <h1 className="text-xl font-bold">Panel Operativo Drop & Roam</h1>
+            <h1 className="text-xl font-bold">Panel Operativo Drop & Room</h1>
           </div>
 
           <button
