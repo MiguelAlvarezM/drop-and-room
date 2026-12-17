@@ -14,17 +14,15 @@ import {
   Clock,
   MessageCircle,
   Lock,
-  Users,
-  User,
-  Backpack,
-  Briefcase,
-  Ticket,
-  Compass,
-  Plane,
-  Luggage,
-  BadgeCheck,
-  Award,
   Zap,
+  Award,
+  Luggage,
+  Briefcase,
+  Backpack,
+  User,
+  Users,
+  Plane,
+  Sparkles,
 } from 'lucide-react';
 import { LOCATIONS } from '@/lib/locations';
 
@@ -34,7 +32,8 @@ export default function LocationsAndPayments() {
   const bankName = process.env.NEXT_PUBLIC_BANK_NAME || 'Transferencia SPEI';
   const bankClabe = process.env.NEXT_PUBLIC_BANK_CLABE || '000000000000000000';
   const bankHolder = process.env.NEXT_PUBLIC_BANK_HOLDER || 'Drop & Room';
-  const mpLink = process.env.NEXT_PUBLIC_MP_LINK || '';
+  const mpLink =
+    process.env.NEXT_PUBLIC_MP_LINK || 'https://link.mercadopago.com.mx/dropandroom';
   const whatsappOps = process.env.NEXT_PUBLIC_WHATSAPP_OPS || '5215621588316';
 
   const copyClabe = () => {
@@ -44,11 +43,14 @@ export default function LocationsAndPayments() {
   };
 
   return (
-    <section className="relative max-w-4xl mx-auto px-4 py-12 space-y-12 text-white">
+    <section className="relative max-w-4xl mx-auto px-4 py-12 space-y-14 text-white">
       {/* Íconos decorativos de fondo (estilo flyer / marca de agua) */}
-      <div className="pointer-events-none select-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+      <div
+        className="pointer-events-none select-none fixed inset-0 z-0 overflow-hidden"
+        aria-hidden="true"
+      >
         <Luggage className="absolute top-16 left-[4%] w-44 h-44 text-amber-400 opacity-[0.15] -rotate-12" />
-        <Users className="absolute top-28 right-[5%] w-48 h-48 text-white opacity-[0.13] rotate-6" />
+        <Users className="absolute top-28 right-[5%] w-48 h-48 text-white opacity-[0.12] rotate-6" />
         <Backpack className="absolute top-[36%] left-[8%] w-40 h-40 text-emerald-400 opacity-[0.13] rotate-12" />
         <Plane className="absolute top-[42%] right-[10%] w-44 h-44 text-amber-400 opacity-[0.13] -rotate-45" />
         <User className="absolute bottom-[24%] left-[4%] w-48 h-48 text-white opacity-[0.12] -rotate-6" />
@@ -57,8 +59,16 @@ export default function LocationsAndPayments() {
         <QrCode className="absolute top-[16%] left-[40%] w-36 h-36 text-white opacity-[0.12] rotate-6" />
       </div>
 
+      {/* Resplandor ambiental sutil para dar profundidad */}
+      <div
+        className="pointer-events-none select-none absolute inset-x-0 top-24 -z-0 flex justify-center overflow-hidden"
+        aria-hidden="true"
+      >
+        <div className="w-[42rem] h-56 rounded-full bg-amber-500/10 blur-3xl" />
+      </div>
+
       {/* Barra de íconos estilo publicidad */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div className="relative z-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {[
           { icon: ShieldCheck, label: 'Garantía $5,000', sub: 'Respaldo total' },
           { icon: Lock, label: 'Cincho foliado', sub: 'Sellado frente a ti' },
@@ -69,7 +79,7 @@ export default function LocationsAndPayments() {
         ].map((b) => (
           <div
             key={b.label}
-            className="flex flex-col items-center text-center gap-1.5 rounded-2xl border border-white/10 bg-slate-900/50 backdrop-blur px-3 py-4 hover:border-amber-400/40 transition"
+            className="flex flex-col items-center text-center gap-1.5 rounded-2xl border border-white/10 bg-slate-900/65 backdrop-blur-md px-3 py-4 hover:border-amber-400/40 hover:-translate-y-0.5 transition duration-200"
           >
             <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-amber-400">
               <b.icon className="w-4 h-4" />
@@ -81,14 +91,17 @@ export default function LocationsAndPayments() {
       </div>
 
       {/* Cómo funciona en 3 pasos */}
-      <div className="space-y-5">
-        <div className="text-center space-y-1.5">
+      <div className="relative z-10 space-y-5">
+        <div className="text-center space-y-2">
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-full">
-            <ShieldCheck className="w-3.5 h-3.5" /> Proceso simple y seguro
+            <Sparkles className="w-3.5 h-3.5" /> Cero fricción para viajeros
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
             ¿Cómo funciona Drop &amp; Room?
           </h2>
+          <p className="text-xs sm:text-sm text-slate-400 max-w-xl mx-auto">
+            Genera tu pase QR en segundos y coordina entrega o recolección en nuestro local o terminales.
+          </p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-3">
@@ -97,24 +110,24 @@ export default function LocationsAndPayments() {
               step: '01',
               icon: QrCode,
               title: 'Reserva y recibe tu QR',
-              desc: 'Elige tu punto y fecha en menos de 1 minuto. Tu boleto digital se genera al instante.',
+              desc: 'Elige tu punto y horario en menos de 1 minuto. Tu boleto digital queda listo al instante.',
             },
             {
               step: '02',
               icon: Lock,
-              title: 'Sellado en tu presencia',
-              desc: 'Aseguramos tus maletas con cinchos QR numerados y candados reutilizables.',
+              title: 'Sellado frente a ti',
+              desc: 'Aseguramos tu equipaje con cincho QR numerado y candados reutilizables a la vista.',
             },
             {
               step: '03',
               icon: Clock,
-              title: 'Recoge cuando quieras',
-              desc: 'Presenta tu código QR al volver y disfruta CDMX ligero y sin preocupaciones.',
+              title: 'Recoge sin prisas',
+              desc: 'Muestra tu código QR al regresar y sigue tu ruta por CDMX ligero y tranquilo.',
             },
           ].map((item) => (
             <div
               key={item.step}
-              className="relative rounded-2xl border border-white/10 bg-slate-900/60 backdrop-blur p-5 space-y-3 hover:border-amber-400/40 transition"
+              className="relative rounded-2xl border border-white/10 bg-slate-900/65 backdrop-blur-md p-5 space-y-3 hover:border-amber-400/40 transition"
             >
               <div className="flex items-center justify-between">
                 <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-amber-400">
@@ -132,17 +145,17 @@ export default function LocationsAndPayments() {
       </div>
 
       {/* Ubicaciones + Mapa */}
-      <div className="space-y-5">
+      <div className="relative z-10 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
             <h2 className="text-2xl font-bold tracking-tight">Nuestras 3 Ubicaciones</h2>
             <p className="text-sm text-slate-400">
-              Puntos estratégicos en CDMX conectados con las principales terminales.
+              Centro Histórico, San Lázaro (TAPO) y Central del Sur (Taxqueña).
             </p>
           </div>
-          <span className="text-xs text-emerald-400 font-medium flex items-center gap-1.5">
+          <span className="text-xs text-emerald-400 font-medium flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full self-start sm:self-auto">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            Operando hoy en CDMX
+            Atención activa hoy en CDMX
           </span>
         </div>
 
@@ -150,7 +163,7 @@ export default function LocationsAndPayments() {
           {LOCATIONS.map((loc) => (
             <div
               key={loc.id}
-              className="group rounded-2xl border border-white/10 bg-gradient-to-b from-slate-900/80 to-slate-950/80 p-5 flex flex-col justify-between gap-4 hover:border-amber-400/40 hover:-translate-y-0.5 transition duration-200"
+              className="group rounded-2xl border border-white/10 bg-gradient-to-b from-slate-900/85 to-slate-950/85 backdrop-blur-md p-5 flex flex-col justify-between gap-4 hover:border-amber-400/45 hover:-translate-y-0.5 transition duration-200"
             >
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
@@ -167,7 +180,7 @@ export default function LocationsAndPayments() {
                 href={loc.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold py-2.5 px-3 rounded-xl bg-white/5 hover:bg-amber-500 hover:text-slate-950 border border-white/10 text-amber-300 transition"
+                className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold py-2.5 px-3 rounded-xl bg-white/5 hover:bg-amber-400 hover:text-slate-950 border border-white/10 text-amber-300 transition"
               >
                 Abrir en Google Maps <ExternalLink className="w-3.5 h-3.5" />
               </a>
@@ -175,7 +188,7 @@ export default function LocationsAndPayments() {
           ))}
         </div>
 
-        <div className="rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-black/40 h-64 w-full bg-slate-900">
+        <div className="rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-black/50 h-64 w-full bg-slate-900">
           <iframe
             title="Mapa Drop & Room CDMX"
             src="https://maps.google.com/maps?q=Centro%20Historico%20CDMX&t=&z=12&ie=UTF8&iwloc=&output=embed"
@@ -187,31 +200,38 @@ export default function LocationsAndPayments() {
       </div>
 
       {/* Métodos de Pago */}
-      <div className="rounded-2xl border border-white/10 bg-slate-900/60 backdrop-blur p-6 space-y-5">
-        <div className="space-y-1">
-          <h2 className="text-2xl font-bold tracking-tight">Métodos de Pago</h2>
-          <p className="text-sm text-slate-400">
-            Elige cómo pagar tu resguardo de forma rápida y sin complicaciones.
-          </p>
+      <div className="relative z-10 rounded-2xl border border-white/10 bg-slate-900/70 backdrop-blur-md p-6 space-y-5 shadow-xl shadow-black/30">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="space-y-1">
+            <h2 className="text-2xl font-bold tracking-tight">Métodos de Pago</h2>
+            <p className="text-sm text-slate-400">
+              Paga como prefieras: en efectivo al entregar, por SPEI o con tarjeta.
+            </p>
+          </div>
+          <span className="text-xs text-slate-300 bg-white/5 border border-white/10 px-3 py-1 rounded-full self-start sm:self-auto">
+            Confirmación rápida por QR / WhatsApp
+          </span>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-3 text-sm">
           {/* Efectivo */}
-          <div className="rounded-xl bg-slate-950/70 border border-white/10 p-4 flex flex-col justify-between gap-3">
+          <div className="rounded-xl bg-slate-950/75 border border-white/10 p-4 flex flex-col justify-between gap-3">
             <div className="space-y-2">
               <div className="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
                 <Banknote className="w-5 h-5" />
               </div>
               <p className="font-semibold text-white">Efectivo al entregar</p>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Paga directamente en el punto al momento de dejar tus maletas. Sin pagos por adelantado.
+                Paga directo al entregar tu equipaje en el punto o terminal. Sin cargos extra.
               </p>
             </div>
-            <span className="text-[11px] font-medium text-emerald-400">✓ Sin comisiones</span>
+            <span className="text-[11px] font-medium text-emerald-400">
+              ✓ Sin comisiones
+            </span>
           </div>
 
           {/* SPEI */}
-          <div className="rounded-xl bg-slate-950/70 border border-white/10 p-4 flex flex-col justify-between gap-3">
+          <div className="rounded-xl bg-slate-950/75 border border-white/10 p-4 flex flex-col justify-between gap-3">
             <div className="space-y-2">
               <div className="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center">
                 <Landmark className="w-5 h-5" />
@@ -242,17 +262,17 @@ export default function LocationsAndPayments() {
           </div>
 
           {/* Tarjeta */}
-          <div className="rounded-xl bg-slate-950/70 border border-white/10 p-4 flex flex-col justify-between gap-3">
+          <div className="rounded-xl bg-slate-950/75 border border-white/10 p-4 flex flex-col justify-between gap-3">
             <div className="space-y-2">
               <div className="w-9 h-9 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center">
                 <CreditCard className="w-5 h-5" />
               </div>
               <p className="font-semibold text-white">Tarjeta / Link de pago</p>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Ideal para viajeros extranjeros. Paga con débito o crédito vía Mercado Pago.
+                Ideal para viajeros. Paga con débito o crédito de forma segura vía Mercado Pago.
               </p>
             </div>
-            {mpLink && !mpLink.includes('tu-link') ? (
+            {mpLink ? (
               <a
                 href={mpLink}
                 target="_blank"
@@ -264,7 +284,7 @@ export default function LocationsAndPayments() {
             ) : (
               <a
                 href={`https://wa.me/${whatsappOps}?text=${encodeURIComponent(
-                  'Hola, quiero un link de pago con tarjeta para mi reserva.'
+                  'Hola, quiero un link de pago con tarjeta para mi reserva en Drop & Room.'
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
