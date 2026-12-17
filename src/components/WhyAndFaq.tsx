@@ -9,6 +9,25 @@ interface BeforeInstallPromptEvent extends Event {
 
 const CONTENT = {
   es: {
+    whyAppTag: '¿POR QUÉ USAR LA APP DROP & ROOM?',
+    whyAppTitle: 'Tu equipaje seguro, sellado y sin papeles perdidos',
+    whyAppDesc:
+      'Creamos este pase digital para proteger tu maleta con cincho foliado único ligado a tu nombre y WhatsApp. Evita errores en la entrega, te deja listo en 30 segundos sin crear cuenta y suma sellos automáticos para tu 5.ª visita gratis.',
+    whyAppBullets: [
+      '🔒 Folio único ligado a tu WhatsApp',
+      '⚡ Check-in en 30 seg (sin registro)',
+      '🎁 5.ª visita gratis automática',
+    ],
+    ratesTag: 'TARIFAS TRANSPARENTES',
+    ratesTitle: 'Precios claros por tamaño de equipaje',
+    ratesSubtitle: 'Tarifa por día completo (todo el día). Sin cargos ocultos ni letras chiquitas.',
+    rates: [
+      { icon: '🎒', name: 'Mochila / Bolsa', size: 'Hasta 5–8 kg', price: '$60 MXN', note: 'Ideal para día ligero' },
+      { icon: '🧳', name: 'Maleta de Cabina', size: '8 a 15 kg', price: '$90 MXN', note: 'Carry-on estándar' },
+      { icon: '💼', name: 'Maleta Mediana', size: '16 a 25 kg', price: '$110 MXN', note: 'Equipaje documentado' },
+      { icon: '🧳', name: 'Maleta Grande', size: '+25 kg', price: '$130 MXN', note: 'Tamaño XL / especial' },
+    ],
+    ratesFoot: '¿Necesitas traslado entre puntos o terminales? Pregunta por nuestro Servicio Plus vía WhatsApp.',
     diffTag: 'NUESTRA DIFERENCIA',
     diffTitle: 'Pensado para viajeros reales en CDMX',
     diffSubtitle:
@@ -29,11 +48,6 @@ const CONTENT = {
         desc: 'Puntos estratégicos en Centro Histórico, TAPO (San Lázaro) y Central del Sur (Taxqueña) con indicaciones exactas para llegar sin perderte.',
       },
       {
-        icon: '⚡',
-        title: 'QR en 30 segundos',
-        desc: 'Sin crear cuentas ni contraseñas. Llenas, generas tu pase digital y listo.',
-      },
-      {
         icon: '🔒',
         title: 'Cincho foliado frente a ti',
         desc: 'Sellado visible con número de folio único ligado a tu reserva para mayor tranquilidad.',
@@ -44,11 +58,6 @@ const CONTENT = {
         desc: '¿Necesitas mover tus maletas entre puntos o hacia tu destino? Cotízalo directo por WhatsApp.',
       },
       {
-        icon: '🎁',
-        title: '5.ª visita gratis',
-        desc: 'Tu mismo número de WhatsApp acumula sellos en el Club Viajero automáticamente.',
-      },
-      {
         icon: '💬',
         title: 'Soporte humano real',
         desc: 'Si cambias tu hora de llegada o salida, nos escribes por WhatsApp y te ayudamos al momento.',
@@ -57,12 +66,8 @@ const CONTENT = {
     faqTag: 'PREGUNTAS Y POLÍTICAS',
     faqTitle: 'Transparencia y seguridad ante todo',
     faqSubtitle:
-      'Conoce cómo cuidamos tu equipaje y por qué usamos un pase digital para cada reserva.',
+      'Conoce cómo cuidamos tu equipaje y las políticas básicas para proteger a todos los viajeros.',
     faqs: [
-      {
-        q: '¿Por qué usamos una app / pase QR para guardar tus maletas?',
-        a: 'Queremos que tu entrega y recolección sean rápidas y sin errores. El pase QR asocia tu nombre, WhatsApp y el número de cincho foliado en un solo registro digital: evita confusiones con boletos de papel, protege tu entrega y además lleva la cuenta automática de tus sellos para tu 5.ª visita gratis.',
-      },
       {
         q: '¿Qué políticas de seguridad aplican y por qué son importantes?',
         a: 'Para proteger las pertenencias de todos los viajeros y mantener un servicio seguro, cada maleta se sella frente a ti con cincho foliado numerado. Por seguridad no recibimos artículos peligrosos, inflamables, ilegales, perecederos sin sellar ni dinero en efectivo suelto o documentos originales de identidad.',
@@ -82,6 +87,25 @@ const CONTENT = {
     ],
   },
   en: {
+    whyAppTag: 'WHY USE THE DROP & ROOM APP?',
+    whyAppTitle: 'Your bags safe, sealed, and zero lost paper tickets',
+    whyAppDesc:
+      'We built this digital pass to link your bag’s numbered seal directly to your name and WhatsApp. It speeds up drop-off in 30 seconds with no account needed, prevents mix-ups, and automatically tracks stamps for your 5th free visit.',
+    whyAppBullets: [
+      '🔒 Unique folio linked to your WhatsApp',
+      '⚡ 30-sec check-in (no sign-up)',
+      '🎁 Automatic 5th visit free',
+    ],
+    ratesTag: 'TRANSPARENT RATES',
+    ratesTitle: 'Clear pricing by luggage size',
+    ratesSubtitle: 'Full-day rate. No hidden fees or fine print.',
+    rates: [
+      { icon: '🎒', name: 'Backpack / Daypack', size: 'Up to 5–8 kg', price: '$60 MXN', note: 'Light day travel' },
+      { icon: '🧳', name: 'Cabin / Carry-on', size: '8 to 15 kg', price: '$90 MXN', note: 'Standard carry-on' },
+      { icon: '💼', name: 'Medium Suitcase', size: '16 to 25 kg', price: '$110 MXN', note: 'Checked luggage' },
+      { icon: '🧳', name: 'Large Suitcase', size: '+25 kg', price: '$130 MXN', note: 'XL / special size' },
+    ],
+    ratesFoot: 'Need luggage transfer between spots or terminals? Ask for our Plus Service on WhatsApp.',
     diffTag: 'WHAT SETS US APART',
     diffTitle: 'Built for real travelers in CDMX',
     diffSubtitle:
@@ -102,11 +126,6 @@ const CONTENT = {
         desc: 'Strategic spots in Historic Center, TAPO (San Lázaro), and Central del Sur (Taxqueña) with clear directions so you never get lost.',
       },
       {
-        icon: '⚡',
-        title: 'QR pass in 30 seconds',
-        desc: 'No accounts or passwords needed. Fill out the form, get your digital pass, and go.',
-      },
-      {
         icon: '🔒',
         title: 'Numbered seal right in front of you',
         desc: 'Visible tamper-evident seal with a unique folio linked to your booking for peace of mind.',
@@ -117,11 +136,6 @@ const CONTENT = {
         desc: 'Need your bags moved between points or to your destination? Quote it directly on WhatsApp.',
       },
       {
-        icon: '🎁',
-        title: '5th visit free',
-        desc: 'Your WhatsApp number automatically collects stamps in the Traveler Club.',
-      },
-      {
         icon: '💬',
         title: 'Real human support',
         desc: 'Need to adjust your drop-off or pick-up time? Message us on WhatsApp and we will sort it out.',
@@ -130,12 +144,8 @@ const CONTENT = {
     faqTag: 'FAQ & POLICIES',
     faqTitle: 'Transparency and safety first',
     faqSubtitle:
-      'Learn how we protect your bags and why every booking uses a digital QR pass.',
+      'Learn how we protect your bags and the basic policies that keep every traveler safe.',
     faqs: [
-      {
-        q: 'Why do we use an app / QR pass for luggage storage?',
-        a: 'To make drop-off and pick-up fast and error-free. Your QR pass links your name, WhatsApp number, and numbered seal in one digital record—no lost paper tickets, safer handover, and automatic stamp tracking for your 5th free visit.',
-      },
       {
         q: 'What are the safety policies and why do they matter?',
         a: 'To keep every traveler’s belongings safe, each bag is sealed in front of you with a numbered zip tie. For everyone’s safety, we do not accept hazardous, flammable, or illegal items, unsealed perishables, loose cash, or original ID documents.',
@@ -218,27 +228,81 @@ export default function WhyAndFaq() {
   const t = isEn ? CONTENT.en : CONTENT.es;
 
   return (
-    <section className="w-full max-w-6xl mx-auto px-4 py-16 space-y-16">
-      {/* Diferenciadores */}
+    <section className="w-full max-w-6xl mx-auto px-4 py-14 space-y-16">
+      {/* 1. Motivo de la app (hasta arriba) */}
+      <div className="rounded-3xl bg-gradient-to-br from-slate-900 to-slate-950 border border-amber-400/25 p-6 md:p-10 text-center space-y-5">
+        <span className="inline-block px-3 py-1 text-xs font-semibold tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/20 rounded-full">
+          {t.whyAppTag}
+        </span>
+        <h2 className="text-2xl md:text-4xl font-bold text-white max-w-3xl mx-auto">
+          {t.whyAppTitle}
+        </h2>
+        <p className="text-slate-300 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
+          {t.whyAppDesc}
+        </p>
+        <div className="flex flex-wrap justify-center gap-2 pt-1">
+          {t.whyAppBullets.map((b, i) => (
+            <span
+              key={i}
+              className="px-3 py-1.5 rounded-full bg-slate-800/80 border border-slate-700 text-xs md:text-sm text-slate-200"
+            >
+              {b}
+            </span>
+          ))}
+        </div>
+        <div className="pt-2">
+          <button
+            type="button"
+            onClick={handleAppClick}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-sm transition-colors cursor-pointer"
+          >
+            {t.appCta}
+          </button>
+        </div>
+      </div>
+
+      {/* 2. Tarifas por tamaño de maleta */}
+      <div className="space-y-8">
+        <div className="text-center space-y-3">
+          <span className="inline-block px-3 py-1 text-xs font-semibold tracking-wider text-emerald-400 bg-emerald-400/10 border border-emerald-400/20 rounded-full">
+            {t.ratesTag}
+          </span>
+          <h2 className="text-2xl md:text-3xl font-bold text-white">{t.ratesTitle}</h2>
+          <p className="text-slate-400 text-sm md:text-base max-w-xl mx-auto">{t.ratesSubtitle}</p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {t.rates.map((r, i) => (
+            <div
+              key={i}
+              className="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-emerald-400/40 transition-colors flex flex-col justify-between space-y-3"
+            >
+              <div>
+                <div className="text-2xl mb-2">{r.icon}</div>
+                <h3 className="text-white font-semibold">{r.name}</h3>
+                <p className="text-xs text-slate-400">{r.size}</p>
+              </div>
+              <div className="pt-2 border-t border-slate-800">
+                <p className="text-2xl font-bold text-amber-400">{r.price}</p>
+                <p className="text-xs text-slate-400 mt-0.5">{r.note}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="text-center text-xs md:text-sm text-slate-400">{t.ratesFoot}</p>
+      </div>
+
+      {/* 3. Diferenciadores */}
       <div className="space-y-8">
         <div className="text-center space-y-3">
           <span className="inline-block px-3 py-1 text-xs font-semibold tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/20 rounded-full">
             {t.diffTag}
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-white">{t.diffTitle}</h2>
-          <p className="text-slate-400 max-w-2xl mx-auto">{t.diffSubtitle}</p>
-          <div className="pt-2">
-            <button
-              type="button"
-              onClick={handleAppClick}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-sm transition-colors cursor-pointer"
-            >
-              {t.appCta}
-            </button>
-          </div>
+          <h2 className="text-2xl md:text-3xl font-bold text-white">{t.diffTitle}</h2>
+          <p className="text-slate-400 max-w-2xl mx-auto text-sm md:text-base">{t.diffSubtitle}</p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {t.diffs.map((item, i) => (
             <div
               key={i}
@@ -252,7 +316,7 @@ export default function WhyAndFaq() {
         </div>
       </div>
 
-      {/* FAQ y Políticas */}
+      {/* 4. FAQ y Políticas */}
       <div className="max-w-3xl mx-auto space-y-6">
         <div className="text-center space-y-3">
           <span className="inline-block px-3 py-1 text-xs font-semibold tracking-wider text-emerald-400 bg-emerald-400/10 border border-emerald-400/20 rounded-full">
