@@ -14,6 +14,9 @@ import {
   Clock,
   MessageCircle,
   Lock,
+  BadgeCheck,
+  Award,
+  Zap,
 } from 'lucide-react';
 import { LOCATIONS } from '@/lib/locations';
 
@@ -34,6 +37,29 @@ export default function LocationsAndPayments() {
 
   return (
     <section className="relative max-w-4xl mx-auto px-4 py-12 space-y-12 text-white">
+      {/* Barra de íconos estilo publicidad */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        {[
+          { icon: ShieldCheck, label: 'Garantía $5,000', sub: 'Respaldo total' },
+          { icon: Lock, label: 'Cincho foliado', sub: 'Sellado frente a ti' },
+          { icon: Zap, label: 'En 30 segundos', sub: 'Sin crear cuenta' },
+          { icon: MapPin, label: '3 puntos CDMX', sub: 'Centro y terminales' },
+          { icon: MessageCircle, label: 'Soporte real', sub: 'Vía WhatsApp' },
+          { icon: Award, label: '5.ª visita gratis', sub: 'Club Viajero' },
+        ].map((b) => (
+          <div
+            key={b.label}
+            className="flex flex-col items-center text-center gap-1.5 rounded-2xl border border-white/10 bg-slate-900/50 backdrop-blur px-3 py-4 hover:border-amber-400/40 transition"
+          >
+            <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-amber-400">
+              <b.icon className="w-4 h-4" />
+            </div>
+            <p className="text-xs font-semibold text-white leading-tight">{b.label}</p>
+            <p className="text-[11px] text-slate-400 leading-tight">{b.sub}</p>
+          </div>
+        ))}
+      </div>
+
       {/* Cómo funciona en 3 pasos */}
       <div className="space-y-5">
         <div className="text-center space-y-1.5">
