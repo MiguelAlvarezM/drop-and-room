@@ -135,7 +135,7 @@ export default function HomePage() {
           <div className="inline-flex items-center gap-2 bg-amber-400/10 text-amber-300 border border-amber-400/30 px-3 py-1 rounded-full text-xs font-medium">
             <ShieldCheck className="w-4 h-4" />
             {lang === 'es'
-              ? 'Resguardo con cincho foliado y garantía de $5,000 MXN'
+              ? 'Resguardo seguro con cincho foliado numerado'
               : 'Numbered security seals & $5,000 MXN protection'}
           </div>
 
