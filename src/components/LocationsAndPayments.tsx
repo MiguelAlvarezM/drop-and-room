@@ -1,6 +1,20 @@
 'use client';
 
 import { useState } from 'react';
+import {
+  MapPin,
+  ExternalLink,
+  Copy,
+  Check,
+  Banknote,
+  Landmark,
+  CreditCard,
+  QrCode,
+  ShieldCheck,
+  Clock,
+  MessageCircle,
+  Lock,
+} from 'lucide-react';
 import { LOCATIONS } from '@/lib/locations';
 
 export default function LocationsAndPayments() {
@@ -19,35 +33,103 @@ export default function LocationsAndPayments() {
   };
 
   return (
-    <section className="max-w-3xl mx-auto px-4 py-8 space-y-8 text-white">
-      <div className="space-y-4">
-        <h2 className="text-xl font-bold tracking-tight">Nuestras 3 Ubicaciones en CDMX</h2>
-        <div className="grid gap-3 sm:grid-cols-3">
+    <section className="relative max-w-4xl mx-auto px-4 py-12 space-y-12 text-white">
+      {/* Cómo funciona en 3 pasos */}
+      <div className="space-y-5">
+        <div className="text-center space-y-1.5">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-full">
+            <ShieldCheck className="w-3.5 h-3.5" /> Proceso simple y seguro
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+            ¿Cómo funciona Drop &amp; Room?
+          </h2>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-3">
+          {[
+            {
+              step: '01',
+              icon: QrCode,
+              title: 'Reserva y recibe tu QR',
+              desc: 'Elige tu punto y fecha en menos de 1 minuto. Tu boleto digital se genera al instante.',
+            },
+            {
+              step: '02',
+              icon: Lock,
+              title: 'Sellado en tu presencia',
+              desc: 'Aseguramos tus maletas con cinchos QR numerados y candados reutilizables.',
+            },
+            {
+              step: '03',
+              icon: Clock,
+              title: 'Recoge cuando quieras',
+              desc: 'Presenta tu código QR al volver y disfruta CDMX ligero y sin preocupaciones.',
+            },
+          ].map((item) => (
+            <div
+              key={item.step}
+              className="relative rounded-2xl border border-white/10 bg-slate-900/60 backdrop-blur p-5 space-y-3 hover:border-amber-400/40 transition"
+            >
+              <div className="flex items-center justify-between">
+                <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-amber-400">
+                  <item.icon className="w-5 h-5" />
+                </div>
+                <span className="text-xs font-mono font-bold text-slate-500">
+                  {item.step}
+                </span>
+              </div>
+              <h3 className="font-semibold text-base">{item.title}</h3>
+              <p className="text-sm text-slate-400 leading-relaxed">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Ubicaciones + Mapa */}
+      <div className="space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 className="text-2xl font-bold tracking-tight">Nuestras 3 Ubicaciones</h2>
+            <p className="text-sm text-slate-400">
+              Puntos estratégicos en CDMX conectados con las principales terminales.
+            </p>
+          </div>
+          <span className="text-xs text-emerald-400 font-medium flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            Operando hoy en CDMX
+          </span>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-3">
           {LOCATIONS.map((loc) => (
             <div
               key={loc.id}
-              className="rounded-xl border border-slate-800 bg-slate-900/70 p-4 flex flex-col justify-between gap-3"
+              className="group rounded-2xl border border-white/10 bg-gradient-to-b from-slate-900/80 to-slate-950/80 p-5 flex flex-col justify-between gap-4 hover:border-amber-400/40 hover:-translate-y-0.5 transition duration-200"
             >
-              <div>
-                <span className="inline-block text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 mb-2">
-                  {loc.badge}
-                </span>
-                <h3 className="font-semibold text-sm leading-snug">{loc.name}</h3>
-                <p className="text-xs text-slate-400 mt-1">{loc.address}</p>
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/20">
+                    <MapPin className="w-3 h-3" /> {loc.badge}
+                  </span>
+                </div>
+                <h3 className="font-semibold text-base leading-snug group-hover:text-amber-300 transition">
+                  {loc.name}
+                </h3>
+                <p className="text-xs text-slate-400 leading-relaxed">{loc.address}</p>
               </div>
               <a
                 href={loc.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-center text-xs font-medium py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 transition"
+                className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold py-2.5 px-3 rounded-xl bg-white/5 hover:bg-amber-500 hover:text-slate-950 border border-white/10 text-amber-300 transition"
               >
-                Abrir en Google Maps ↗
+                Abrir en Google Maps <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
           ))}
         </div>
 
-        <div className="rounded-xl overflow-hidden border border-slate-800 h-56 w-full">
+        <div className="rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-black/40 h-64 w-full bg-slate-900">
           <iframe
             title="Mapa Drop & Room CDMX"
             src="https://maps.google.com/maps?q=Centro%20Historico%20CDMX&t=&z=12&ie=UTF8&iwloc=&output=embed"
@@ -58,52 +140,110 @@ export default function LocationsAndPayments() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 space-y-4">
-        <h2 className="text-lg font-bold">Métodos de Pago</h2>
-        <div className="grid gap-3 sm:grid-cols-3 text-xs">
-          <div className="rounded-lg bg-slate-950/60 border border-slate-800 p-3 space-y-1">
-            <p className="font-semibold text-amber-300">💵 Efectivo al entregar</p>
-            <p className="text-slate-400">Paga directamente cuando dejes tu equipaje en el local o terminal.</p>
+      {/* Métodos de Pago */}
+      <div className="rounded-2xl border border-white/10 bg-slate-900/60 backdrop-blur p-6 space-y-5">
+        <div className="space-y-1">
+          <h2 className="text-2xl font-bold tracking-tight">Métodos de Pago</h2>
+          <p className="text-sm text-slate-400">
+            Elige cómo pagar tu resguardo de forma rápida y sin complicaciones.
+          </p>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-3 text-sm">
+          {/* Efectivo */}
+          <div className="rounded-xl bg-slate-950/70 border border-white/10 p-4 flex flex-col justify-between gap-3">
+            <div className="space-y-2">
+              <div className="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+                <Banknote className="w-5 h-5" />
+              </div>
+              <p className="font-semibold text-white">Efectivo al entregar</p>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Paga directamente en el punto al momento de dejar tus maletas. Sin pagos por adelantado.
+              </p>
+            </div>
+            <span className="text-[11px] font-medium text-emerald-400">✓ Sin comisiones</span>
           </div>
 
-          <div className="rounded-lg bg-slate-950/60 border border-slate-800 p-3 space-y-2">
-            <p className="font-semibold text-amber-300">🏦 Transferencia SPEI</p>
-            <p className="text-slate-300">{bankName} · {bankHolder}</p>
-            <p className="font-mono text-[11px] text-slate-400 break-all">{bankClabe}</p>
+          {/* SPEI */}
+          <div className="rounded-xl bg-slate-950/70 border border-white/10 p-4 flex flex-col justify-between gap-3">
+            <div className="space-y-2">
+              <div className="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center">
+                <Landmark className="w-5 h-5" />
+              </div>
+              <p className="font-semibold text-white">Transferencia SPEI</p>
+              <p className="text-xs text-slate-300">
+                {bankName} · {bankHolder}
+              </p>
+              <p className="font-mono text-[11px] text-slate-400 bg-slate-900 px-2 py-1.5 rounded border border-white/5 break-all">
+                {bankClabe}
+              </p>
+            </div>
             <button
               type="button"
               onClick={copyClabe}
-              className="w-full py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-white font-medium transition"
+              className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition"
             >
-              {copied ? '¡CLABE copiada!' : 'Copiar CLABE'}
+              {copied ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-emerald-400" /> ¡CLABE copiada!
+                </>
+              ) : (
+                <>
+                  <Copy className="w-3.5 h-3.5" /> Copiar CLABE
+                </>
+              )}
             </button>
           </div>
 
-          <div className="rounded-lg bg-slate-950/60 border border-slate-800 p-3 space-y-2">
-            <p className="font-semibold text-amber-300">💳 Tarjeta / Link</p>
-            <p className="text-slate-400">Ideal para turistas. Paga con tarjeta vía Mercado Pago.</p>
+          {/* Tarjeta */}
+          <div className="rounded-xl bg-slate-950/70 border border-white/10 p-4 flex flex-col justify-between gap-3">
+            <div className="space-y-2">
+              <div className="w-9 h-9 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center">
+                <CreditCard className="w-5 h-5" />
+              </div>
+              <p className="font-semibold text-white">Tarjeta / Link de pago</p>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Ideal para viajeros extranjeros. Paga con débito o crédito vía Mercado Pago.
+              </p>
+            </div>
             {mpLink && !mpLink.includes('tu-link') ? (
               <a
                 href={mpLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-center py-1.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-medium transition"
+                className="block text-center py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-semibold transition"
               >
                 Pagar con tarjeta
               </a>
             ) : (
               <a
-                href={`https://wa.me/${whatsappOps}?text=${encodeURIComponent('Hola, quiero un link de pago con tarjeta para mi reserva.')}`}
+                href={`https://wa.me/${whatsappOps}?text=${encodeURIComponent(
+                  'Hola, quiero un link de pago con tarjeta para mi reserva.'
+                )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-center py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-medium transition"
+                className="inline-flex items-center justify-center gap-1.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold transition"
               >
-                Pedir link por WhatsApp
+                <MessageCircle className="w-3.5 h-3.5" /> Pedir link por WhatsApp
               </a>
             )}
           </div>
         </div>
       </div>
+
+      {/* Botón flotante de WhatsApp */}
+      <a
+        href={`https://wa.me/${whatsappOps}?text=${encodeURIComponent(
+          'Hola, tengo una duda sobre el resguardo de equipaje en Drop & Room.'
+        )}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contactar por WhatsApp"
+        className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm px-4 py-3 rounded-full shadow-xl shadow-emerald-500/25 hover:scale-105 transition"
+      >
+        <MessageCircle className="w-5 h-5" />
+        <span className="hidden sm:inline">¿Dudas? WhatsApp</span>
+      </a>
     </section>
   );
 }
