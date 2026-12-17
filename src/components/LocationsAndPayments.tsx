@@ -185,7 +185,10 @@ export default function LocationsAndPayments() {
   const bankHolder = process.env.NEXT_PUBLIC_BANK_HOLDER || 'Drop & Room';
   const mpLink =
     process.env.NEXT_PUBLIC_MP_LINK || 'https://link.mercadopago.com.mx/dropandroom';
-  const whatsappOps = process.env.NEXT_PUBLIC_WHATSAPP_OPS || '5215621588316';
+  const rawWhatsapp = (process.env.NEXT_PUBLIC_WHATSAPP_OPS || '525621588316').replace(/\D/g, '');
+  const whatsappOps = rawWhatsapp.startsWith('521') && rawWhatsapp.length === 13
+    ? '52' + rawWhatsapp.slice(3)
+    : rawWhatsapp;
 
   const copyClabe = () => {
     navigator.clipboard.writeText(bankClabe);
